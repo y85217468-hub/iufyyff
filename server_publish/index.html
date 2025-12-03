@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RRT Auth Server</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:#f5f7fb; color:#222; margin:0 }
+    .wrap { max-width:680px; margin:40px auto; padding:20px }
+    .card { background:white; padding:18px; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.06) }
+    .btn { padding:8px 12px; background:#1976d2; color:white; border-radius:8px; cursor:pointer; border:none }
+    input { padding:8px; width:100%; box-sizing:border-box; margin-top:6px }
+    pre { background:#f3f4f6; padding:10px; border-radius:8px }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>RRT Auth Server — صفحة اختبار</h2>
+      <div>
+        <label>اسم المستخدم<input id="u" /></label>
+        <label>كلمة المرور<input id="p" type="password" /></label>
+        <div style="margin-top:10px">
+          <button class="btn" id="reg">تسجيل</button>
+          <button class="btn" id="log" style="background:#4caf50">تسجيل دخول</button>
+        </div>
+      </div>
+      <h3>النتيجة</h3>
+      <pre id="out">-</pre>
+    </div>
+  </div>
+  <script>
+    const out = document.getElementById('out');
+    async function post(path, body){
+      const res = await fetch(`/.netlify/functions/${path}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      const txt = await res.text();
+      try { return {status: res.status, body: JSON.parse(txt)} } catch(e){ return {status: res.status, body: txt} }
+    }
+    document.getElementById('reg').onclick = async ()=>{
+      const u = document.getElementById('u').value; const p = document.getElementById('p').value;
+      out.textContent = JSON.stringify(await post('register', {username:u,password:p}), null, 2);
+    };
+    document.getElementById('log').onclick = async ()=>{
+      const u = document.getElementById('u').value; const p = document.getElementById('p').value;
+      out.textContent = JSON.stringify(await post('login', {username:u,password:p}), null, 2);
+    };
+  </script>
+</body>
+</html>

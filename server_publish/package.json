@@ -1,0 +1,12 @@
+{
+  "name": "rrt-netlify-server",
+  "version": "1.0.0",
+  "description": "Static UI + Netlify Functions for RRT auth (register/login) backed by GitHub storage",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'This project is designed for Netlify. Deploy via Netlify from GitHub.'"
+  },
+  "dependencies": {
+    "node-fetch": "^3.4.1"
+  }
+}
